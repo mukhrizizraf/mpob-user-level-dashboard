@@ -102,3 +102,11 @@ test('shared files are identical in the User and Developer levels (one source, t
   const dev = strip(src('../STUDIO_DEVELOPER_LEVEL/src/model.js'));
   assert.ok(dev.includes(strip(src('./src/model.js')).trim().split('\n').slice(0, 40).join('\n')), 'model.js rules have drifted');
 });
+
+test('every script in the built page compiles', async () => {
+  const { Script } = await import('node:vm');
+  const html = readFileSync(new URL(page, import.meta.url), 'utf8');
+  const scripts = [...html.matchAll(/<script(?![^>]*json)[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length > 0);
+  for (const [, code] of scripts) new Script(code);
+});

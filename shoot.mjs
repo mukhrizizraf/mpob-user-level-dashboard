@@ -244,9 +244,14 @@ expect('OBJ3 "See the rule" opens the Objective 4 rule step', await run('S.tab +
 expect('OBJ4 rule step says the survival answer is not a check', await run(`document.querySelector('.stage:not(.is-leaving)').textContent.includes('The Objective 3 survival answer is not one of these checks.')`), true);
 
 // 7 · CR05: funding is labelled by period, never "money available"
-await go('obj2', 4);
+await go('obj2', 3);
 expect('OBJ2 money in each year at RM25/t, 100%', await text('.stage:not(.is-leaving) [data-out="moneyYear"]'), 'RM 1,521.0 mn');
 expect('CR05 no "Money available" wording', await run(`!document.body.innerText.includes('Money available')`), true);
+
+await go('obj2', 4);
+expect('OBJ2 the test button sits on the starting-money step', await run(`Boolean(document.querySelector('.stage:not(.is-leaving) .stage-body [data-tab="obj3"][data-step="4"]'))`), true);
+await click('.stage:not(.is-leaving) .stage-body [data-tab="obj3"]'); await sleep(900);
+expect('OBJ2 the test button opens the Objective 3 answer', await run('S.tab + ":" + S.step.obj3'), 'obj3:4');
 
 // 8 · CR10: Lottie instances settle to what is mounted
 await go('decision', 3); await sleep(600);
@@ -297,7 +302,7 @@ await run(`THEME.choose('system')`); await sleep(500);
 // 12 · Phones: status stays readable, no overlap, no horizontal scroll
 for (const width of [375, 320]) {
   await size(width, 800);
-  await go('obj2', 4); await sleep(600);
+  await go('obj2', 3); await sleep(600);
   await shot(`mobile-${width}-obj2-compare`);
   expect(`${width}px snapshot status visible`, await run(`(() => { const s = document.querySelector('.status .status-short'); return Boolean(s && s.offsetWidth > 0); })()`), true);
   expect(`${width}px compare cells do not overflow`, await run(`[...document.querySelectorAll('table.compare tbody td, table.compare tbody th')].filter(el => el.scrollWidth > el.clientWidth + 1).length`), 0);

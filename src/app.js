@@ -372,6 +372,7 @@ const seedChips = () => `<div class="control-label">Government starting money (p
 const bslSwitch = id => `<div class="switch-row"><div><strong id="${id}">Introduce the BSL</strong><span>A new levy proposed by this study. It is not in place today.</span></div><button type="button" class="switch" role="switch" data-switch="bslOn" aria-labelledby="${id}"></button></div>`;
 const moneyPanel = () => `<div class="moneyin">
   <div class="moneyin-head"><strong>Money going into the fund</strong><span data-out="moneyYearT"></span></div>
+  <p class="note">The values shown at the start are the defaults from Objective 2. A change here changes them there too.</p>
   <div class="moneyin-row"><span><b>Export-point levy</b><small>In place</small></span><em>${rmMn(FIXED_EXPORT, 0)} a year</em></div>
   <div class="moneyin-row"><span><b>Production tax</b><small>In place</small></span><em data-out="prodYearT"></em></div>
   <div class="moneyin-row"><span><b>Subsidy savings</b><small>In place · share paid in</small></span><select data-select="capture" aria-label="Share of savings paid in">${FUND_CAPTURES[String(S.horizon)].map(v => `<option value="${v}">${pct(v, 0)}</option>`).join('')}</select></div>
@@ -470,8 +471,6 @@ const TABS = [
           <div class="out"><div class="out-label">CPO production</div><div class="out-big" data-out="production"></div><div class="out-sub">BSL income: <b data-out="bslRevenue"></b></div></div>` },
       { icon: 'wallet', short: 'To choose the savings paid in', title: 'To choose the share of savings paid into the fund', chip: () => pct(S.capture, 0),
         body: () => `<div>${slider('capture', 'Savings paid into the fund')}</div>${outCard('Savings paid in · yearly estimate', 'paidSavings', '@savingsSub')}` },
-      { icon: 'bank', short: 'To add starting money', title: 'To add one-off starting money', chip: () => rmMn(S.governmentSeed),
-        body: () => `<div>${seedChips()}</div>${outCard('One year of money plus starting money', 'combined', '@combinedSub')}` },
       { icon: 'bars', short: 'To compare funding options', title: 'To compare funding options', chip: c => rmMn(fixedNow(S) + c.f.fundingEstimate, 0), single: true,
         body: () => `<div class="out"><div class="out-label">Money in each year</div><div class="out-big md" data-out="moneyYear"></div><div class="out-sub">Plus starting money, paid once: <b data-out="legSeedShort"></b></div>
             <div class="stack" role="img" aria-label="Funding mix: export-point levy, production tax, BSL, savings and one-off starting money"><i style="background:var(--s2);--on:var(--s2-on)" data-grow="stackExp" data-out="stackExpT"></i><i style="background:var(--s3);--on:var(--s3-on)" data-grow="stackProd" data-out="stackProdT"></i><i style="background:var(--s1);--on:var(--s1-on)" data-grow="stackBsl" data-out="stackBslT"></i><i style="background:var(--s6);--on:var(--s6-on)" data-grow="stackSav" data-out="stackSavT"></i><i style="background:var(--s4);--on:var(--s4-on)" data-grow="stackSeed" data-out="stackSeedT"></i></div>
@@ -479,8 +478,10 @@ const TABS = [
           <div style="margin-top:22px">${financingCompare()}${term('CV', 'Coefficient of variation: how much yearly income swings. Lower is steadier.')}</div>
           <div class="out" data-state="good" style="margin-top:18px"><div class="out-label">Result</div><div class="out-big md" style="font-size:28px">Export-point levy and BSL carry a lower grower burden than a production tax.</div>
             <div class="out-sub">Steadier income is not yet shown: their income swings are similar to a production tax. Subsidy savings has no direct grower burden, but its income depends on the viability gap. Starting money is paid once, not every year. WPL is a baseline reference only. The table uses the saved RM 25/t comparison.</div></div>
-          <p class="note">${fixedNote}</p>
-          <div class="chips"><button type="button" class="btn btn-primary" data-tab="obj3" data-step="4">Test this money in Objective 3${ICON.chev}</button></div>` },
+          <p class="note">${fixedNote}</p>` },
+      { icon: 'bank', short: 'To add starting money', title: 'To add one-off starting money', chip: () => rmMn(S.governmentSeed),
+        body: () => `<div>${seedChips()}</div>${outCard('One year of money plus starting money', 'combined', '@combinedSub')}
+          <div class="chips" style="grid-column:1/-1"><button type="button" class="btn btn-primary" data-tab="obj3" data-step="4">Test this money in Objective 3${ICON.chev}</button></div>` },
     ],
   },
   {
@@ -910,7 +911,7 @@ function refresh(initial = false) {
     parts.forEach(({ el, v }) => {
       el.hidden = v <= 0; el.style.flexBasis = '0';
       MOTION.prop(el, 'flexGrow', v, '', { immediate: initial, precision: 0.05 });
-      el.classList.toggle('tight', v / total * width < 96); // too narrow for its label: the legend carries the value
+      el.classList.toggle('tight', v / total * width < 96);
     });
   });
   $$('[data-lottie-of]', live).forEach(el => playMark(el, B[el.dataset.lottieOf](c)));
