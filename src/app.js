@@ -440,8 +440,8 @@ const TABS = [
         </div>${outCard('Biodiesel cost', 'pme', '@pmeSource')}` },
       { icon: 'scale', short: 'To calculate the viability gap', title: 'To calculate the viability gap', chip: c => signedRmT(c.p.gap), single: true,
         body: () => `<div class="equation">
-            <div class="eq-term"><span>Diesel price</span><strong data-out="mops"></strong></div><div class="eq-op">−</div>
-            <div class="eq-term"><span>Biodiesel cost</span><strong data-out="pme"></strong></div><div class="eq-op">=</div>
+            <div class="eq-term"><span>Diesel price (MOPS)</span><strong data-out="mops"></strong></div><div class="eq-op">−</div>
+            <div class="eq-term"><span>Biodiesel cost (PME)</span><strong data-out="pme"></strong></div><div class="eq-op">=</div>
             <div class="eq-term result"><span>Viability gap</span><strong data-out="gap"></strong></div></div>
           <div class="meter" role="img" aria-label="Viability gap position"><span class="zero"><b>VG = 0</b></span><span class="marker" data-l="gapPos"></span></div>
           <div class="meter-labels"><span>← Support needed</span><span>Savings →</span></div>
@@ -521,7 +521,7 @@ const TABS = [
           <div><div class="out" data-state-of="rq2State"><div class="out-label">Answer</div><div class="out-big md" data-out="rq2Head"></div><div class="out-sub" data-out="rq2Sub"></div>
             ${blendTestNote}
             <p class="note"><b>Starting money:</b> ${SEED_ALL_AT_LIMIT ? `the saved search for Low oil and Geopolitical shock reached its ${rmMn(SEED_MAX)} limit. Choose a larger amount above to test it.` : 'the saved search found an amount for some cases. See the Developer level.'}</p></div>
-            <p class="limit"><b>Read with care.</b> These are saved model runs with their own assumptions. The fund model's monthly price step is still under review, so treat the probabilities as indicative.</p>
+            <p class="limit"><b>Read with care.</b> These saved model runs depend on simulated prices and other assumptions. Treat the probabilities as indicative until independently validated.</p>
             <details class="disclose"><summary>What changes this result?</summary><p class="note">It changes with the oil-price case, the test period, the savings share, the BSL and the starting money, because each picks a different saved run. CPO production in Objective 2, and the fund balance in Objective 4, do <b>not</b> rerun this model.</p></details></div>` },
     ],
   },
