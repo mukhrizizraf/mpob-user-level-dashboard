@@ -4,7 +4,6 @@
 
 **https://mukhrizizraf.github.io/mpob-user-level-dashboard/** works in any browser, on a phone, tablet or computer.
 Companion: the [Developer level](https://mukhrizizraf.github.io/mpob-developer-level-dashboard/), which has the evidence behind every step.
-Guide: the [Studio Guide with audio](https://mukhrizizraf.github.io/mpob-user-level-dashboard/guide-with-audio.html), a narrated walk through both levels that shows where every number comes from.
 
 A step-by-step app for MPOB / MOF staff to decide each month whether Malaysia's biodiesel mandate stays at B20 or moves to B30.
 Part of the MPOB-UKM Endowment Chair Research Grant 2026, Topic 3: a sustainable self-funding framework for the national biodiesel mandate.
@@ -143,3 +142,7 @@ npm run shoot -- shots   # optional: headless Chrome/Edge walk-through + the rev
   Home is the journey only, with few words; its objective statement is kept for screen readers.
 - Every step title starts with "To ...". Step colours follow the same order on every tab.
 - One idea per step: one control group, one live result. Detail belongs in the Developer level.
+
+## Research code
+
+`codex_pipeline/` and `proposal_engine/wpl.py` contain the Python source behind the saved results. The standalone Pages dashboard embeds the simulated snapshot. To rerun the full study, use the complete 07 project or the private 08 app with its master workbook and dependencies.

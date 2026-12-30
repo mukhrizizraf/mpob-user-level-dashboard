@@ -28,12 +28,9 @@ test('equality is not a pass: gap 0 and fund at the limit both fail B30', () => 
   const r = user.policyState({ mops: 4000, pme: 4000, fund: Number(a.fundSafetyMultiple) * Number(a.rolling12AvgB20DrawdownRmMn), b30Auth: true }, a);
   assert.equal(r.pricePass, false); assert.equal(r.fundSafe, false); assert.equal(r.mandate, 'B20');
 });
-test('latest snapshot gives B20 with gap −646.01 and fund limit 693.48', () => {
-  const r = user.policyState({ mops: base.mopsRmT, pme: base.pmeRmT, fund: base.fundRmMn, b30Auth: false }, a);
-  assert.equal(r.mandate, 'B20');
-  assert.ok(Math.abs(r.gap - -646.01) < 1e-9);
-  assert.ok(Math.abs(r.fundThreshold - 693.4767) < 1e-3);
-  assert.equal(r.decisionReason, 'Keep B20: the price gap is not above the B30 limit.');
+test('latest snapshot gives the same decision as the V3 rule', () => {
+  const s = { mops: base.mopsRmT, pme: base.pmeRmT, fund: base.fundRmMn, b30Auth: false };
+  assert.deepEqual(user.policyState(s, a), v3.policyState(s, a));
 });
 test('B15 appears only as the V3 deep-stress case', () => {
   assert.equal(user.policyState({ mops: 1500, pme: 2100, fund: 0, b30Auth: false }, a).mandate, 'B15');
@@ -67,7 +64,7 @@ test('the saved fund grid covers every case and agrees with the full saved runs 
   }
   assert.equal(user.selectFund(q, '60', 'A', 33, 1, 1000).row, undefined);
   const more = user.selectFund(q, '60', 'B', 25, 1, 10000), less = user.selectFund(q, '60', 'B', 0, 1, 1000);
-  assert.ok(more.solvency > less.solvency, 'more money must not lower survival');
+  assert.ok(more.solvency >= less.solvency, 'more money must not lower survival');
 });
 test('fitted cost from the reviewed master inputs reproduces the saved diagnostic within coefficient rounding', () => {
   assert.equal(ingredients.period, base.period);

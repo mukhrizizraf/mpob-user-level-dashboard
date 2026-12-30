@@ -425,7 +425,7 @@ const TABS = [
     title: 'To decide, each month, whether Malaysia’s biodiesel blend stays at B20 or moves to B30.',
   },
   {
-    id: 'obj1', label: 'OBJ1', sub: 'Price', kicker: 'Objective 1',
+    id: 'obj1', label: 'OBJ1', sub: 'Price', kicker: 'OBJ1 · RO1 / RQ1',
     title: 'To develop an Automatic Pricing Formula for biodiesel (APM-Bio).',
     steps: [
       { icon: 'pump', short: 'To set the diesel price', title: 'To set the diesel price', chip: () => rmT(S.mops),
@@ -459,7 +459,7 @@ const TABS = [
     ],
   },
   {
-    id: 'obj2', label: 'OBJ2', sub: 'Money sources', kicker: 'Objective 2 · Proposal objective (iii)',
+    id: 'obj2', label: 'OBJ2', sub: 'Money sources', kicker: 'OBJ2 · RO3 / RQ3',
     title: 'To determine the best sources of funding for the BSF.',
     steps: [
       { icon: 'coins', short: 'To set the levy rate (BSL)', title: 'To set the Biodiesel Stability Levy (BSL) rate', chip: () => (S.bslOn ? rmT(S.bslRate) : 'Off'),
@@ -485,7 +485,7 @@ const TABS = [
     ],
   },
   {
-    id: 'obj3', label: 'OBJ3', sub: 'Fund test', kicker: 'Objective 3 · Proposal objective (ii)',
+    id: 'obj3', label: 'OBJ3', sub: 'Fund test', kicker: 'OBJ3 · RO2 / RQ2',
     title: 'To evaluate whether a Biodiesel Stabilisation Fund (BSF) can withstand oil price fluctuations.',
     steps: [
       { icon: 'cycle', short: 'To see how the fund moves', title: 'To see how the fund moves each month', chip: () => 'Monthly flow', single: true,
@@ -526,7 +526,7 @@ const TABS = [
     ],
   },
   {
-    id: 'obj4', label: 'OBJ4', sub: 'Mandate rule', kicker: 'Objective 4',
+    id: 'obj4', label: 'OBJ4', sub: 'Mandate rule', kicker: 'OBJ4 · RO4 / RQ4',
     title: 'To develop a dynamic rule for moving between B20 and B30.',
     steps: [
       { icon: 'scale', short: 'To check the viability gap', title: 'To check the viability gap', chip: c => c.p.pricePass ? 'Pass' : 'Fail',
